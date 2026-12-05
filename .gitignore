@@ -1,0 +1,15 @@
+# Secrets: never commit API keys
+.streamlit/secrets.toml
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local virtual environments
+.venv/
+venv/
+
+# Generated output
+*.mp4
+*.zip
