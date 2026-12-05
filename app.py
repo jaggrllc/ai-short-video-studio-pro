@@ -442,7 +442,7 @@ with st.sidebar:
     selected_voice_label = st.selectbox("Voiceover Talent", voice_labels, index=default_voice_idx)
     selected_voice = VOICE_OPTIONS[selected_voice_label]
 
-    if st.button("🔊 Preview Selected Voice", use_container_width=True):
+    if st.button("🔊 Preview Selected Voice", width="stretch"):
         if not openai_key:
             st.error("Enter your OpenAI API key first to preview voices.")
         elif selected_voice_label not in st.session_state["voice_samples"]:
@@ -483,7 +483,7 @@ with st.sidebar:
 
     with st.expander("💾 Save Current Style as New Preset"):
         new_preset_name = st.text_input("New Preset Name", placeholder="e.g., Finance Gold")
-        if st.button("Save Brand Preset", use_container_width=True):
+        if st.button("Save Brand Preset", width="stretch"):
             name = new_preset_name.strip()
             if not name:
                 st.warning("Enter a preset name first.")
@@ -611,7 +611,7 @@ with tab_single:
         )
 
         if workflow_mode.startswith("🚀"):
-            if st.button("🎬 Generate Complete Video Now", type="primary", use_container_width=True):
+            if st.button("🎬 Generate Complete Video Now", type="primary", width="stretch"):
                 error = preflight_error(render_kwargs)
                 if error:
                     st.error(error)
@@ -635,7 +635,7 @@ with tab_single:
                     except Exception as exc:
                         st.error(f"Video generation failed: {exc}")
         else:
-            if st.button("📝 Step 1: Draft Script & Storyboard Plan", use_container_width=True):
+            if st.button("📝 Step 1: Draft Script & Storyboard Plan", width="stretch"):
                 if not openai_key:
                     st.error("Please enter your OpenAI API Key in the sidebar.")
                 elif not prompt_input.strip():
@@ -685,7 +685,7 @@ with tab_single:
                                 key=f"iq_{version}_{idx}",
                             )
 
-                if st.button("🎬 Step 2: Render Approved Storyboard", type="primary", use_container_width=True):
+                if st.button("🎬 Step 2: Render Approved Storyboard", type="primary", width="stretch"):
                     error = preflight_error(render_kwargs)
                     if error:
                         st.error(error)
@@ -712,7 +712,7 @@ with tab_single:
             watermark_pos=watermark_pos,
             logo_bytes=logo_bytes,
         )
-        st.image(preview_img, use_container_width=True)
+        st.image(preview_img, width="stretch")
         st.caption("Instant zero-cost preview of your active font, highlight color, and watermark.")
 
     res = st.session_state["active_result"]
@@ -730,20 +730,20 @@ with tab_single:
                 file_name=res["video_filename"],
                 mime="video/mp4",
                 type="primary",
-                use_container_width=True,
+                width="stretch",
                 key=f"active_mp4_{res['id']}",
             )
 
         with out_c2:
             if res.get("thumbnail_bytes"):
                 st.markdown("**Auto-Generated Cover Thumbnail**")
-                st.image(res["thumbnail_bytes"], use_container_width=True)
+                st.image(res["thumbnail_bytes"], width="stretch")
                 st.download_button(
                     "⬇️ Download Cover Thumbnail (.PNG)",
                     data=res["thumbnail_bytes"],
                     file_name=res.get("thumbnail_filename", "cover.png"),
                     mime="image/png",
-                    use_container_width=True,
+                    width="stretch",
                     key=f"active_thumb_{res['id']}",
                 )
 
@@ -833,5 +833,5 @@ with tab_gallery:
                     file_name=item.get("video_filename", f"short_{idx + 1}.mp4"),
                     mime="video/mp4",
                     key=f"hist_dl_{item['id']}",
-                    use_container_width=True,
+                    width="stretch",
                 )
