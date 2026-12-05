@@ -208,7 +208,7 @@ with st.sidebar:
     st.title("ðŸŽ¬ Studio Controls")
 
     with st.expander("ðŸ”‘ API Keys (Auto-Loaded from Secrets)", expanded=False):
-        openai_key = st.text_input(
+        openai_api_key = st.text_input(
             "OpenAI API Key (Required)",
             value=get_secret_or_env("OPENAI_API_KEY"),
             type="password",
