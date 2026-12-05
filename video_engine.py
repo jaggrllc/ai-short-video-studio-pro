@@ -12,6 +12,9 @@ from typing import List, Dict, Any, Optional, Tuple
 import requests
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
+# MoviePy 1.0.3 references Image.ANTIALIAS, which Pillow 10 removed.
+if not hasattr(Image, "ANTIALIAS"):
+    Image.ANTIALIAS = Image.LANCZOS
 from openai import OpenAI
 from moviepy.editor import (
     AudioFileClip,
