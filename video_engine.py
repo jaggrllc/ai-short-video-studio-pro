@@ -11,6 +11,18 @@ from typing import List, Dict, Any, Optional, Tuple
 
 import requests
 import numpy as np
+# MoviePy 1.0.3 passes generators to NumPy's stack functions, which NumPy 1.24+
+# rejects. Convert the input to a list first.
+def _accept_iterables(func):
+    def wrapper(arrays, *args, **kwargs):
+        if not isinstance(arrays, (list, tuple)):
+            arrays = list(arrays)
+        return func(arrays, *args, **kwargs)
+    return wrapper
+
+for _name in ("vstack", "hstack", "column_stack", "stack"):
+    setattr(np, _name, _accept_iterables(getattr(np, _name)))
+
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 # MoviePy 1.0.3 references Image.ANTIALIAS, which Pillow 10 removed.
 if not hasattr(Image, "ANTIALIAS"):
